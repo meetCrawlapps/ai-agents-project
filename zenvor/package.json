@@ -1,0 +1,20 @@
+{
+  "name": "zenvor-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,magenta\" \"pnpm --filter backend dev\" \"pnpm --filter frontend dev\"",
+    "start": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,magenta\" \"pnpm --filter backend start\" \"pnpm --filter frontend start\"",
+    "install:all": "pnpm install",
+    "clean": "rm -rf node_modules apps/*/node_modules apps/*/.next apps/*/dist"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
